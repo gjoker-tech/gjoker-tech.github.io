@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mario Gjoka, mechanical engineering and software projects</title>
+<meta name="description" content="Mario Gjoka studies mechanical engineering at Warwick, works as an assistant project manager in London construction, and builds engineering software.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%231f4b41'/%3E%3Cpath d='M4 9h7l3 14 5-9 3 5h6' fill='none' stroke='%23f5bf26' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="name" href="#top">Mario Gjoka</a>
+    <nav aria-label="Main">
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="button" href="Mario_Gjoka_CV_Website.pdf" download="Mario_Gjoka_CV.pdf">Download CV</a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="build" id="build">
+    <div class="stage" aria-hidden="true"><canvas id="frame"></canvas></div>
+
+    <section class="hero" data-step>
+      <h1 class="title" aria-label="Mario Gjoka">
+        <svg viewBox="-4 -152 560 200" aria-hidden="true"><text>Mario</text></svg>
+        <svg viewBox="-4 -152 560 200" aria-hidden="true"><text>Gjoka</text></svg>
+      </h1>
+      <div class="hero-text">
+        <p>I study mechanical engineering, help run building sites and write my own simulators.</p>
+        <p class="hint">Scroll to build the frame, or <a href="#projects">go straight to my projects</a>.</p>
+      </div>
+    </section>
+
+    <section class="step" data-step><div class="say">
+      <h2>It starts with the groundwork</h2>
+      <p>I study mechanical engineering at the University of Warwick and graduate in January 2027. Fluids, thermodynamics, control and systems hold up everything above.</p>
+    </div></section>
+
+    <section class="step" data-step><div class="say">
+      <h2>First floor, the building site</h2>
+      <p>I’ve been an assistant project manager at RFMM in London since March 2024. I help maintain the programme and deal with clients and contractors. I’ve also cut and welded beams, columns and staircases like these.</p>
+      <a href="#experience">What I do at RFMM</a>
+    </div></section>
+
+    <section class="step" data-step><div class="say">
+      <h2>Second floor, the materials lab</h2>
+      <p>I modelled a submarine hull made from basalt and flax instead of glass fibre. It performed as well with 12% less mass and an 84% smaller carbon footprint.</p>
+      <a href="#submarine">How I tested the hull</a>
+    </div></section>
+
+    <section class="step" data-step><div class="say">
+      <h2>Third floor, the software</h2>
+      <p>I wrote a racing lap simulator that finds the fastest wing setting, and a Game Boy Advance emulator that starts a real game.</p>
+      <a href="#simulator">Try the lap simulator</a>
+    </div></section>
+
+    <section class="step last" data-step><div class="say">
+      <h2>The frame is up. Have a look inside.</h2>
+      <p>I’m looking for engineering, project and AI implementation roles from January 2027.</p>
+      <div class="actions"><a class="button" href="#projects">See the projects</a><a class="button ghost" href="#contact">Contact me</a></div>
+    </div></section>
+  </div>
+
+  <section class="block" id="projects">
+    <div class="wrap"><h2>Projects</h2></div>
+
+    <article class="project wrap" id="simulator">
+      <div><h3>Lap time simulator</h3><p class="when">Python, September 2026</p></div>
+      <div class="body">
+        <p>The tool below is a browser version of a simulator I wrote in Python. At every point on the track it works out whether grip, engine power or braking is holding the car back, then adds up the lap.</p>
+        <p>My first drag model was a straight line, so more wing always won. That isn’t how real wings behave. I rebuilt it so drag climbs faster as the wing works harder, and a proper best setting appeared at 5.0 m².</p>
+        <p class="note">The car and track use representative figures, not data from a real team or circuit. The race runs at six times real speed, with the cars drawn far bigger than life.</p>
+        <div class="links"><a href="https://github.com/gjoker-tech/lap-time-simulator">See the code on GitHub</a></div>
+      </div>
+    </article>
+
+  <div class="rig">
+    <div class="wrap">
+      <div>
+        <h2>Set the wing on a racing car</h2>
+        <p class="say">More wing means more grip in corners and more drag on the straights. Can you find the quickest lap?</p>
+        <label for="wing"><span>Downforce</span><span id="wing-value">3.0 m²</span></label>
+        <input id="wing" type="range" min="1" max="9" step="0.2" value="3">
+        <div class="ends" aria-hidden="true"><span>Less wing</span><span>More wing</span></div>
+        <output class="lap" id="lap" for="wing">1:00.00</output>
+        <p id="gap"></p>
+        <div class="actions"><button class="button" id="find" type="button">Find the best setting</button><button class="button ghost" id="pause" type="button" hidden>Pause the race</button></div>
+      </div>
+      <figure>
+        <div class="race"><canvas id="race" role="img" aria-label="Two model racing cars on a track. The yellow car uses your wing setting and the white car uses the fastest one."></canvas></div>
+        <svg id="trace" role="img" aria-label="Line chart of the car’s speed around one lap, compared with the fastest setting"></svg>
+        <div class="key"><span>Your car</span><span class="k-best">Fastest setting</span><span class="k-corner">Corner</span></div>
+        <dl class="speeds">
+          <div><dt>Top speed</dt><dd id="top-speed"></dd></div>
+          <div><dt>Slowest corner</dt><dd id="slowest"></dd></div>
+        </dl>
+      </figure>
+    </div>
+  </div>
+
+  </section>
+
+  <section class="scene" id="submarine" aria-labelledby="sub-title">
+    <div class="stage" aria-hidden="true"><canvas></canvas></div>
+    <div class="step paper" data-step><div class="say">
+      <h2 id="sub-title">Submarine hull made with flax and basalt</h2>
+      <p>Hulls for human-powered submarines are conventionally glass fibre. I tested whether basalt and flax in a bio-based epoxy could do the same job.</p>
+      <p class="when">Individual university project, October 2025 to March 2026</p>
+    </div></div>
+    <div class="step" data-step><div class="say">
+      <h3>Under the skin</h3>
+      <p>The hull combines two fibres: basalt, which comes from volcanic rock, and flax, which comes from a plant. I modelled it with finite element analysis in Abaqus.</p>
+      <p>My hand calculations agreed with the computer model to within 10 to 15%.</p>
+      <p class="note">Simplified drawing. The layers are shown much thicker than life.</p>
+    </div></div>
+    <div class="step last" data-step><div class="say">
+      <h3>The same performance, with far less carbon</h3>
+      <p>It matched the glass fibre hull’s structural performance.</p>
+      <div class="bars" role="group" aria-label="Basalt and flax hull compared with glass fibre">
+        <h4>Mass</h4>
+        <span>Glass fibre</span><span class="bar"><i style="width:70%"></i>100%</span>
+        <span>Basalt and flax</span><span class="bar mine"><i style="width:61.6%"></i>88%</span>
+        <h4>Carbon footprint</h4>
+        <span>Glass fibre</span><span class="bar"><i style="width:70%"></i>100%</span>
+        <span>Basalt and flax</span><span class="bar mine"><i style="width:11.2%"></i>16%</span>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="block wrap handheld" id="emulator">
+    <div>
+      <h2>Game Boy Advance emulator</h2>
+      <p class="when">Python and Rust, August 2026</p>
+      <p>My emulator copies the inside of a Game Boy Advance closely enough to start a commercial game and reach its title screen. I wrote it in Python first, then again in Rust because Python was too slow.</p>
+      <p>The hard part was finding five small hardware mistakes. I compared my processor’s steps with a working reference until I found where they split.</p>
+      <table>
+        <tr><th scope="row">Processor</th><td>Full ARM7TDMI instruction set</td></tr>
+        <tr><th scope="row">Graphics</th><td>All six display modes</td></tr>
+        <tr><th scope="row">Sound</th><td>The four original Game Boy channels work. Sampled music still has a bug, so it’s muted.</td></tr>
+        <tr><th scope="row">Tests passing</th><td>248 in Python and 142 in Rust</td></tr>
+      </table>
+      <div class="links"><a href="https://github.com/gjoker-tech/gba-emulator-build-emerald">See the code on GitHub</a></div>
+    </div>
+    <div>
+      <div class="console" id="console" role="group" aria-label="Handheld console running the emulator">
+        <div class="pad"><button type="button" data-key="5" aria-label="Turn the crane left"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13 3 5 10l8 7z"/></svg></button><button type="button" data-key="4" aria-label="Turn the crane right"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 3 8 7-8 7z"/></svg></button></div>
+        <div class="glass"><canvas id="screen" width="240" height="160"></canvas><button class="button" id="power" type="button">Turn on</button></div>
+        <button class="drop" type="button" data-key="0" aria-label="A, drop the beam">A</button>
+      </div>
+      <p class="how" id="console-says" aria-live="polite">This is the real emulator, running in your browser with a small crane game made for this page. Press A to drop each beam onto the stack. Left and right turn the crane.</p>
+    </div>
+  </section>
+
+  <section class="scene light" id="aircraft" aria-labelledby="air-title">
+    <div class="stage" aria-hidden="true"><canvas></canvas></div>
+    <div class="step paper" data-step><div class="say">
+      <h2 id="air-title">Radio-controlled aircraft</h2>
+      <p>I designed the fuselage, shown in yellow, in Fusion 360. The aircraft was electric and built by a small student team.</p>
+      <p>Much of the work was agreeing how each person’s part would fit with everyone else’s.</p>
+      <p class="when">Warwick Aerospace Society, 2023 to 2024</p>
+      <p class="note">A simple model made for this page, not the original design.</p>
+    </div></div>
+  </section>
+
+  <section id="experience" aria-labelledby="exp-title">
+    <div class="gantt-scroll"><div class="gantt-pin">
+      <div class="wrap"><h2 id="exp-title">Experience</h2></div>
+      <div class="gantt-view" tabindex="0" role="group" aria-label="Gantt chart of study, work and projects from 2021 to 2027">
+        <div class="gantt">
+          <div class="years" aria-hidden="true"><span style="--s:4">2022</span><span style="--s:16">2023</span><span style="--s:28">2024</span><span style="--s:40">2025</span><span style="--s:52">2026</span><span style="--s:64">2027</span></div>
+          <div class="task" style="--s:0;--e:23"><p><b>A-levels</b>Mathematics (A), Economics (B), Physics (B)</p></div>
+          <div class="task" style="--s:25;--e:65"><p><b>BEng Mechanical Engineering, Warwick</b>Graduating January 2027</p></div>
+          <div class="task work" style="--s:30;--e:var(--now)"><p><b>Assistant Project Manager, RFMM</b>London, March 2024 to now</p></div>
+          <div class="task" style="--s:49;--e:55"><p><b>Submarine hull</b>To March 2026</p></div>
+          <div class="task small" style="--s:59;--e:60"><p><b>Emulator</b>August 2026</p></div>
+          <div class="task small" style="--s:60;--e:61"><p><b>Lap simulator</b>September 2026</p></div>
+          <div class="today" aria-hidden="true"><span>Today</span></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="wrap">
+      <div class="job">
+        <div><h3>What I do at RFMM</h3><p class="when">Assistant Project Manager</p></div>
+        <div class="body"><ul>
+          <li>Help maintain the programme and build Gantt charts to put tasks in order. The largest job was a £200,000 house renovation.</li>
+          <li>Act as the day-to-day contact for some clients and for electrical and plumbing contractors.</li>
+          <li>Write weekly progress reports for the Site Manager and Director, and raise problems early.</li>
+          <li>Order materials, report prices and coordinate deliveries. I flagged a cost overrun on one job.</li>
+          <li>Allocate and train workers across several sites.</li>
+          <li>Cut, bend and weld structural steel, including beams, columns and staircases, from architect-approved drawings.</li>
+        </ul></div>
+      </div>
+      <div class="job">
+        <div><h3>What I study at Warwick</h3><p class="when">BEng Mechanical Engineering</p></div>
+        <div class="body"><p>Modules include control systems, fluid dynamics, thermodynamics, systems engineering, programming and engineering design.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block wrap" id="skills">
+    <h2>Skills</h2>
+    <div class="job">
+      <h3>Software and data</h3>
+      <p class="body">Python, MATLAB, Rust, Microsoft Excel and Claude Code</p>
+      <h3>Engineering</h3>
+      <p class="body">Fusion 360, AutoCAD, Abaqus, GRANTA EduPack, reading engineering drawings, steel fabrication and welding</p>
+      <h3>Running work on site</h3>
+      <p class="body">Gantt charts, progress reports, ordering materials, and coordinating clients, contractors and suppliers</p>
+      <h3>Languages</h3>
+      <p class="body">English (native), Albanian (fluent), French and Italian (beginner)</p>
+    </div>
+  </section>
+</main>
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Let’s build something.</h2>
+      <p>I’m looking for engineering, project and AI implementation roles from January 2027. Email is the best way to reach me.</p>
+      <div class="actions">
+        <button class="button" id="copy" type="button">Copy email</button>
+        <a class="button ghost" href="Mario_Gjoka_CV_Website.pdf">View CV</a>
+        <a class="button ghost" href="https://www.linkedin.com/in/mario-gjoka">LinkedIn</a>
+        <a class="button ghost" href="https://github.com/gjoker-tech">GitHub</a>
+      </div>
+    </div>
+    <div class="lift">
+      <svg viewBox="0 0 300 90" aria-hidden="true"><path d="M150 0v18M30 90 150 24l120 66"/><rect x="141" y="10" width="18" height="20"/></svg>
+      <a id="email" href="mailto:gjokm007.309@gmail.com">gjokm007.309@gmail.com</a>
+    </div>
+  </div>
+</footer>
+<script src="simulator.js"></script>
+<script src="main.js"></script>
+<script src="scene.js"></script>
+<script src="scenes.js"></script>
+</body>
+</html>
