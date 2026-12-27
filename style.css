@@ -138,6 +138,39 @@ th { width: 9.5em; font-weight: 600; padding-right: 16px; }
 #aircraft { margin-top: 112px; }
 #aircraft .step { height: 260vh; }
 
+/* The site report checker */
+.site { margin: 48px 0 88px; background: var(--machine); color: #fff; }
+.site-top { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: 32px 56px; align-items: end; padding-top: 48px; }
+.site-top > :first-child { align-self: center; padding-bottom: 32px; }
+.site .say { margin-top: 12px; color: var(--pale); }
+.house { display: block; width: 100%; }
+.site-ground { background: #163a32; }
+.site-stages { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(100px, 1fr); gap: 6px; overflow-x: auto; padding: 24px 6px 0; margin: 0 -6px; scrollbar-width: thin; scrollbar-color: var(--pale) transparent; }
+.stage-pick { display: flex; flex-direction: column; justify-content: flex-end; min-height: 124px; padding: 0; border: 0; background: none; color: var(--pale); font: inherit; font-size: 16px; font-weight: 500; cursor: pointer; }
+.stage-pick:focus-visible { outline-offset: -3px; }
+.bricks { display: flex; flex-direction: column-reverse; gap: 4px; padding-bottom: 4px; }
+.brick { display: grid; place-items: center; height: 30px; border-radius: 2px; background: var(--c); --shape: var(--ink); --mark: var(--c); }
+.brick .sign { width: 21px; height: 21px; }
+.stage-name { padding: 12px 2px; border-top: 4px solid var(--pale); }
+.stage-pick:hover .stage-name { color: #fff; }
+.stage-pick[aria-pressed="true"] .stage-name { background: var(--film); border-color: var(--film); color: var(--ink); }
+.sign { display: block; flex: none; width: 36px; height: 36px; }
+.sign .shape { fill: var(--shape, var(--c)); stroke: var(--shape, var(--c)); stroke-width: 2.5; stroke-linejoin: round; }
+.sign .mark { fill: none; stroke: var(--mark, var(--ink)); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.site-desk { background: var(--film); color: var(--ink); }
+.site-desk .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 32px 56px; padding-top: 40px; padding-bottom: 48px; }
+.site-desk label { display: block; font-size: 24px; line-height: 1.25; font-weight: 600; }
+.sheet { position: relative; margin-top: 16px; background: #fff; }
+.sheet > * { padding: 24px 28px; font: 400 20px/1.9 Barlow, "Segoe UI", Arial, sans-serif; letter-spacing: 0; white-space: pre-wrap; overflow-wrap: break-word; }
+#site-marks { min-height: 248px; color: transparent; }
+#site-marks mark { color: transparent; border-radius: 2px; padding: 4px 0; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.sheet textarea { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; border: 0; border-radius: 0; background: none; color: var(--ink); resize: none; overflow: hidden; }
+#site-found { list-style: none; margin: 16px 0 24px; display: grid; gap: 14px; }
+#site-found li { display: flex; align-items: center; gap: 14px; line-height: 1.35; }
+#site-found b { display: block; font-weight: 600; }
+#site-try:disabled { background: var(--pale); color: var(--soft); cursor: default; }
+#site-missed { margin-top: 16px; }
+
 /* The handheld */
 .handheld { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px 64px; align-items: center; }
 .handheld .when { color: var(--soft); margin-top: 6px; }
@@ -223,6 +256,9 @@ th { width: 9.5em; font-weight: 600; padding-right: 16px; }
   .step .say > a { margin-top: 10px; }
   .rig .wrap, .project, .job { grid-template-columns: minmax(0, 1fr); }
   .rig .wrap { padding-top: 36px; padding-bottom: 36px; }
+  .site-top, .site-desk .wrap { grid-template-columns: minmax(0, 1fr); }
+  .site-top { gap: 0; padding-top: 36px; }
+  .sheet > * { padding: 18px 18px; font-size: 18px; }
   .lap { font-size: 56px; }
   #gap { min-height: 0; }
   section.block { padding-top: 72px; }
@@ -248,7 +284,7 @@ th { width: 9.5em; font-weight: 600; padding-right: 16px; }
 }
 @media (max-width: 860px) { .flat .step .say { margin: 0; padding: 0; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .title text { animation: none; } }
-@media print { .top, .rig, .actions { display: none; } }
+@media print { .top, .rig, .site, .actions { display: none; } }
 
 [hidden] { display: none !important; }
 .scene.flat .step, #aircraft.flat .step { height: auto; min-height: 0; padding-bottom: 72px; }

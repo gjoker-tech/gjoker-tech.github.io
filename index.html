@@ -60,8 +60,8 @@
 
     <section class="step" data-step><div class="say">
       <h2>Third floor, the software</h2>
-      <p>I wrote a racing lap simulator that finds the fastest wing setting, and a Game Boy Advance emulator that starts a real game.</p>
-      <a href="#simulator">Try the lap simulator</a>
+      <p>I’ve made a checker that finds problems in site reports, a racing lap simulator, and a Game Boy Advance emulator that starts a real game.</p>
+      <a href="#checker">Try the report checker</a>
     </div></section>
 
     <section class="step last" data-step><div class="say">
@@ -73,6 +73,40 @@
 
   <section class="block" id="projects">
     <div class="wrap"><h2>Projects</h2></div>
+
+    <article class="project wrap" id="checker">
+      <div><h3>Site report checker</h3><p class="when">Python and a language model, December 2026</p></div>
+      <div class="body">
+        <p>Part of my job is writing weekly progress reports from building sites. This tool reads a report and marks anything that sounds like a delay, an extra cost or a safety problem. It saves every report for a job and lists each problem until someone marks it sorted.</p>
+        <p>My first version looked for key phrases and found 9 of 19 problems. It missed an injury, because nobody can list every way of describing one. I added a language model that compares meaning, and the two together found 15. The model runs on my own computer, so reports never leave it.</p>
+        <p class="note">Those scores come from five made-up reports that I also used to set it up, so they aren’t proof that it works. Testing it on new reports is next. It still misses things, so it helps a person check and doesn’t replace them.</p>
+      </div>
+    </article>
+
+    <div class="site">
+      <div class="wrap site-top">
+        <div>
+          <h2>Follow a house build</h2>
+          <p class="say">Pick a stage to read its report. Each brick is a problem the checker found.</p>
+        </div>
+        <div id="site-house"></div>
+      </div>
+      <div class="site-ground"><div class="wrap"><div class="site-stages" id="site-stages" role="group" aria-label="Stages of the build"></div></div></div>
+      <div class="site-desk"><div class="wrap">
+        <div>
+          <label for="site-report"><span id="site-stage"></span> report</label>
+          <div class="sheet"><div id="site-marks" aria-hidden="true"></div><textarea id="site-report" spellcheck="false" aria-describedby="site-how"></textarea></div>
+          <p class="note" id="site-how">Change the report or write your own. The marks update as you type, and nothing you write is sent anywhere.</p>
+        </div>
+        <div>
+          <h3 id="site-count" aria-live="polite"></h3>
+          <ul id="site-found"></ul>
+          <button class="button" id="site-try" type="button">Add a sentence it misses</button>
+          <p id="site-missed" hidden>No key phrase matches the cut hand, so this version misses it. The full version’s language model marks it as a safety problem.</p>
+          <p class="note">This page runs the key phrase version only. The build and its reports are made up.</p>
+        </div>
+      </div></div>
+    </div>
 
     <article class="project wrap" id="simulator">
       <div><h3>Lap time simulator</h3><p class="when">Python, September 2026</p></div>
@@ -184,6 +218,7 @@
           <div class="task" style="--s:49;--e:55"><p><b>Submarine hull</b>To March 2026</p></div>
           <div class="task small" style="--s:59;--e:60"><p><b>Emulator</b>August 2026</p></div>
           <div class="task small" style="--s:60;--e:61"><p><b>Lap simulator</b>September 2026</p></div>
+          <div class="task small" style="--s:63;--e:64"><p><b>Site report checker</b>December 2026</p></div>
           <div class="today" aria-hidden="true"><span>Today</span></div>
         </div>
       </div>
@@ -240,6 +275,7 @@
     </div>
   </div>
 </footer>
+<script src="checker.js"></script>
 <script src="simulator.js"></script>
 <script src="main.js"></script>
 <script src="scene.js"></script>

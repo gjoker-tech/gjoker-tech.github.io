@@ -9,6 +9,7 @@ Plain HTML, CSS and JavaScript with no build step. The 3D scenes use [three.js](
 | `index.html`, `style.css` | Page content and layout |
 | `scene.js` | Opening steel frame and crane |
 | `scenes.js` | Race, submarine and aircraft |
+| `checker.js` | Site report checker demo (key phrase version) |
 | `simulator.js` | Lap time model behind the wing slider |
 | `main.js` | Controls, speed chart, handheld console and Gantt chart |
 | `gba-core.js` | WebAssembly build of [the emulator](https://github.com/gjoker-tech/gba-emulator-build-emerald) and a small crane game |

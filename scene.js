@@ -159,20 +159,6 @@
   const drawing = new THREE.LineSegments(lineGeo, lineMat);
   drawing.frustumCulled = false; scene.add(drawing);
 
-  const bubbles = [];
-  function bubble(text, p) {
-    const c = document.createElement("canvas"); c.width = c.height = 128;
-    const g = c.getContext("2d");
-    g.strokeStyle = g.fillStyle = "#fff"; g.lineWidth = 5;
-    g.beginPath(); g.arc(64, 64, 56, 0, 7); g.stroke();
-    g.font = "500 62px Barlow, Arial"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(text, 64, 68);
-    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false }));
-    s.position.copy(p); s.scale.setScalar(1.5); scene.add(s); bubbles.push(s);
-  }
-  try { await document.fonts.load("500 62px Barlow"); } catch {}
-  ["A", "B", "C", "D"].forEach((t, i) => bubble(t, V(X[i], 0, 9.35)));
-  ["1", "2", "3"].forEach((t, i) => bubble(t, V(-12.35, 0, Z[i])));
-
   /* ---------- hook, cable and slings ---------- */
   const ropeGeo = new THREE.BufferGeometry().setAttribute("position", new THREE.BufferAttribute(new Float32Array(18), 3));
   const rope = new THREE.LineSegments(ropeGeo, new THREE.LineBasicMaterial({ color: "#f3f7f5" }));
@@ -255,11 +241,6 @@
 
     const edge = hero.getBoundingClientRect().bottom - canvas.getBoundingClientRect().top;
     lineMat.uniforms.uEdge.value = (h - edge) * renderer.getPixelRatio();
-    for (const b of bubbles) {
-      const sy = (1 - P.copy(b.position).project(camera).y) / 2 * h;
-      b.material.color.copy(sy < edge ? INK : PALE);
-      b.material.opacity = clamp(lineMat.uniforms.uT.value * 2 - .2);
-    }
     renderer.render(scene, camera);
   }
 
