@@ -49,6 +49,7 @@ a:hover { text-decoration-thickness: 2px; }
 @keyframes outline { from { stroke-dashoffset: 900; } }
 @keyframes ink { from { fill-opacity: 0; stroke-opacity: 1; } }
 .hero-text { position: relative; z-index: 2; max-width: 19em; font-size: 22px; line-height: 1.4; }
+.hero-text .want { margin-top: 10px; font-weight: 600; }
 .hero-text .hint { margin-top: 14px; font-size: 17px; color: var(--soft); }
 .step { background: var(--machine); color: #fff; height: 175vh; padding: 0 max(32px, calc(50vw - 528px)); }
 .step.last { height: 150vh; }

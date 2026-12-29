@@ -232,10 +232,14 @@
     let i = 0; while (i < CAMS.length - 2 && p > CAMS[i + 1][0]) i++;
     const A = CAMS[i], B = CAMS[i + 1], t = ease((p - A[0]) / (B[0] - A[0])), k = n => mix(A[n], B[n], t);
     const w = canvas.clientWidth, h = canvas.clientHeight, narrow = w < 860;
-    const az = k(1) * Math.PI / 180, el = k(2) * Math.PI / 180, dist = k(3) * (narrow ? Math.max(1.12, 1.02 / (w / h)) : Math.max(1, 1.45 / (w / h)));
+    const away = narrow ? mix(1.2, 1, clamp(p)) : 1;
+    const az = k(1) * Math.PI / 180, el = k(2) * Math.PI / 180, dist = k(3) * (narrow ? away * Math.max(1.12, 1.02 / (w / h)) : Math.max(1, 1.45 / (w / h)));
     camera.position.set(Math.sin(az) * Math.cos(el) * dist, k(4) + Math.sin(el) * dist, Math.cos(az) * Math.cos(el) * dist);
     camera.lookAt(0, k(4), 0);
-    if (narrow) camera.setViewOffset(w, h, 0, h * mix(-.06, .17, clamp(p)), w, h);
+    // On narrow screens the opening drawing sits just above the text, so the lines never cross the words.
+    const words = hero.querySelector(".hero-text").getBoundingClientRect().top - hero.getBoundingClientRect().top;
+    const start = .504 - (words - 4 - Math.min(w, h * .91) * .28) / h;
+    if (narrow) camera.setViewOffset(w, h, 0, h * mix(start, .17, clamp(p)), w, h);
     else camera.setViewOffset(w, h, -w * .185, h * mix(-.05, 0, clamp(p)), w, h);
     camera.updateMatrixWorld();
 
